@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demon Slayer - Tutorial Fight</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+    </div>
+
+    <!-- UI Overlays -->
+    <div id="hud" class="hud">
+        <div class="timer">Time: <span id="timerValue">0:00</span></div>
+        <div class="difficulty">Difficulty: <span id="difficultyValue">Medium</span></div>
+    </div>
+
+    <div id="resultScreen" class="result-screen hidden">
+        <div class="result-container">
+            <h1 id="resultTitle">Fight Complete!</h1>
+            <div class="result-stats">
+                <div class="stat">
+                    <span class="label">Rank:</span>
+                    <span class="value" id="resultRank">-</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Clear Time:</span>
+                    <span class="value" id="resultTime">-</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Damage Taken:</span>
+                    <span class="value" id="resultDamage">-</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Coins Earned:</span>
+                    <span class="value" id="resultCoins">-</span>
+                </div>
+            </div>
+            <button id="proceedButton" class="button">Proceed to Shop</button>
+            <button id="retryButton" class="button secondary">Retry Fight</button>
+        </div>
+    </div>
+
+    <div id="shopScreen" class="shop-screen hidden">
+        <div class="shop-container">
+            <h1>Character Shop</h1>
+            <div class="character-grid">
+                <div class="character-card">
+                    <div class="character-art">Tanjiro</div>
+                    <h3>Tanjiro</h3>
+                    <p class="status">✓ Active</p>
+                </div>
+                <div class="character-card locked">
+                    <div class="character-art">Nezuko</div>
+                    <h3>Nezuko</h3>
+                    <p class="status">🔒 Locked</p>
+                    <p class="price">Cost: 100 coins</p>
+                </div>
+            </div>
+            <button id="backButton" class="button">Back to Main Menu</button>
+        </div>
+    </div>
+
+    <div id="difficultySelect" class="difficulty-select">
+        <div class="difficulty-container">
+            <h1>Select Difficulty</h1>
+            <div class="difficulty-grid">
+                <button class="difficulty-button" data-difficulty="easy">Easy</button>
+                <button class="difficulty-button" data-difficulty="medium" selected>Medium</button>
+                <button class="difficulty-button" data-difficulty="hard">Hard</button>
+                <button class="difficulty-button" data-difficulty="hardcore">Hardcore</button>
+            </div>
+            <button id="startButton" class="button">Start Fight</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/constants.js"></script>
+    <script src="js/difficulty.js"></script>
+    <script src="js/hp-system.js"></script>
+    <script src="js/composure-system.js"></script>
+    <script src="js/combat-system.js"></script>
+    <script src="js/ranking-system.js"></script>
+    <script src="js/coin-system.js"></script>
+    <script src="js/player-controller.js"></script>
+    <script src="js/enemy-controller.js"></script>
+    <script src="js/game-state.js"></script>
+    <script src="js/input-handler.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
